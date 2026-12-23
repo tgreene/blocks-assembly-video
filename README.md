@@ -2,18 +2,36 @@
 
 A 64-second fullscreen audiovisual piece about [Blocks.ai](https://blocks.ai), written in ARM64 assembly for Apple Silicon Macs. The finished program is one file of under 16 KB: no assets, no samples, no engine. The picture is drawn and the music is synthesized while it runs.
 
+## Run it
+
+The built program, `blocks`, is included:
+
+```sh
+git clone https://github.com/tgreene/blocks-assembly-video.git
+cd blocks-assembly-video
+./blocks        # fullscreen, with sound; any key or click quits
+```
+
+It is not notarized by Apple. If you download the file through a browser instead of cloning, macOS will probably block it until you restore its run permission and remove the download flag:
+
+```sh
+chmod +x blocks
+xattr -d com.apple.quarantine blocks
+```
+
+If you'd rather not run a binary from the internet, build it yourself. The steps are below.
+
 ## Requirements
 
 - An Apple Silicon Mac with macOS 14 or later
-- Xcode or its Command Line Tools (`xcode-select --install`), which provide `clang` and `python3`
+- To build: Xcode or its Command Line Tools (`xcode-select --install`), which provide `clang` and `python3`
 
 It was developed and tested on one machine, a MacBook Pro with an M1 Pro and an XDR display. Other Apple Silicon Macs should work but are untested.
 
-## Build and run
+## Build
 
 ```sh
-./build.sh      # creates ./blocks and prints its size; fails if it reaches 16,384 bytes
-./blocks        # fullscreen, with sound; any key or click quits
+./build.sh      # recreates ./blocks and prints its size; fails if it reaches 16,384 bytes
 ```
 
 To work on one section, build a debug version that shows a range of seconds and prints the frame rate. The music always starts from the beginning in this mode.
