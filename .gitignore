@@ -1,0 +1,4 @@
+# build output
+/build/
+/blocks
+.DS_Store
